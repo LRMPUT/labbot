@@ -9,3 +9,4 @@ fi
 # Fast DDS: user data over TCP instead of fragmented UDP (much better over WiFi).
 # All communicating processes must use the same value.
 export FASTDDS_BUILTIN_TRANSPORTS=LARGE_DATA
+export ROS_DOMAIN_ID=7
