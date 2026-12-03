@@ -78,18 +78,16 @@ sudo apt install ros-lyrical-rviz2 ros-lyrical-compressed-image-transport ros-ly
 ```
 
 # Building the workspace
-Inside the workspace root folder, use `colcon build` tool and source the installation. LabBot computer has 4 GB RAM, so packages are built one at a time:
+Inside the workspace root folder, use `colcon build` tool. LabBot computer has 4 GB RAM, so packages are built one at a time:
 ```
 export MAKEFLAGS="-j2"
 colcon build --symlink-install --parallel-workers 1
-echo "source ~/labbot_ws/install/setup.bash" >> ~/.bashrc
 ```
 
 # Environment variables
-LabBot and remote station must use the same ROS domain and Fast DDS transport (LARGE_DATA is required for camera images over WiFi):
+LabBot and remote station must use the same ROS domain and Fast DDS transport (LARGE_DATA is required for camera images over WiFi). Script ``scripts/labbot_env.sh`` sources ROS2 and the workspace and sets both variables:
 ```
-echo "export ROS_DOMAIN_ID=7" >> ~/.bashrc
-echo "export FASTDDS_BUILTIN_TRANSPORTS=LARGE_DATA" >> ~/.bashrc
+echo "source ~/labbot_ws/scripts/labbot_env.sh" >> ~/.bashrc
 source ~/.bashrc
 ros2 daemon stop
 ```

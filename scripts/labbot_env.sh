@@ -10,3 +10,4 @@ fi
 # All communicating processes must use the same value.
 export FASTDDS_BUILTIN_TRANSPORTS=LARGE_DATA
 export ROS_DOMAIN_ID=7
+export ROS_DOMAIN_ID=7
